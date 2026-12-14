@@ -86,7 +86,7 @@ export default async function Home() {
       <JsonLd data={[webSiteJsonLd(), faqJsonLd(questions)]} />
       {/* Hero: full-bleed photo, owner-first headline, a quieter link for guests */}
       <section className="relative isolate">
-        <PropertyImage slug="hero" name="The deck at The Grand View over Puget Sound" priority sizes="100vw" className="absolute inset-0 -z-10" />
+        <PropertyImage slug="hero" name="Beach chairs at sunset on Hood Canal at The Leonora by the Sea" priority sizes="100vw" className="absolute inset-0 -z-10" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/45 via-ink/15 to-ink/70" />
         <div className="mx-auto flex min-h-[86vh] max-w-7xl flex-col justify-end px-4 pb-14 pt-32 text-white sm:px-6">
           <p className="caps text-xs text-white/80">Short- &amp; mid-term rental management · Gig Harbor, WA</p>

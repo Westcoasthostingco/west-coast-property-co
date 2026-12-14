@@ -11,7 +11,7 @@ const photos: Record<string, string[]> = {
   "the-leonora-by-the-sea": ["/photos/the-leonora-by-the-sea-1.webp"],
   "the-bedrock": ["/photos/the-bedrock-1.webp"],
   "the-bay-house": ["/photos/the-bay-house-1.webp"],
-  hero: ["/photos/the-grand-view-1.webp"],
+  hero: ["/photos/the-leonora-by-the-sea/29.webp"],
 };
 
 /** Public path of a home's card/hero photo, or null when only the illustration exists. */
