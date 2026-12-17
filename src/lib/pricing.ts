@@ -57,6 +57,7 @@ export const midTermPlan = {
   name: "Mid-Term Rental Management",
   price: "10%",
   unit: "of monthly rent",
+  fee: "No setup fee",
   fit: "For furnished stays of 30 days or more, such as traveling nurses, relocations, and families between homes.",
   features: [
     "Your home listed on Furnished Finder and Zillow",

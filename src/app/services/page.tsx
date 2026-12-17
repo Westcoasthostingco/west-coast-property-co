@@ -61,6 +61,7 @@ export default function Services() {
                 <p className="caps text-xs text-deep">{midTermPlan.name}</p>
                 <p className="display mt-2 text-6xl text-charcoal">{midTermPlan.price}</p>
                 <p className="mt-1 text-muted">{midTermPlan.unit}</p>
+                <p className="caps-tight mt-3 text-[0.65rem] text-charcoal">{midTermPlan.fee}</p>
               </div>
               <p className="display text-2xl leading-snug text-deep">{midTermPlan.fit}</p>
             </div>

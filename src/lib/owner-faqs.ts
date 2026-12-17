@@ -37,7 +37,7 @@ export const ownerFaqs: Faq[] = [
   },
   {
     question: "Do you manage mid-term rentals?",
-    answer: `Yes. Along with nightly vacation stays, we manage furnished stays of 30 days or more, listed on Furnished Finder and Zillow, for ${pricingTeaser.midTermFrom} of monthly rent.`,
+    answer: `Yes. Along with nightly vacation stays, we manage furnished stays of 30 days or more, listed on Furnished Finder and Zillow, for ${pricingTeaser.midTermFrom} of monthly rent with no setup fee.`,
   },
   {
     question: "Do I need a permit?",
