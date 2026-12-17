@@ -1,8 +1,9 @@
 // Services and pricing for homeowners, from the West Coast Hosting Co pricing sheet.
 // The home page teaser reads its "from" numbers from here, so edit prices in one place.
-// Two short-term plans; how the home starts only changes the one-time fee, the same for either plan.
+// Two short-term plans. Basic Hosting's one-time fee depends on how the home starts;
+// Full Management has one flat setup fee.
 export type StartOption = { label: string; fee: string; feeUnit: string; fit: string; includes: string[]; note?: string; from?: boolean };
-export type HostingPlan = { name: string; price: string; unit: string; fit: string; features: string[]; ownerKeeps?: string; featured?: boolean };
+export type HostingPlan = { name: string; price: string; unit: string; fit: string; features: string[]; ownerKeeps?: string; featured?: boolean; fee?: string; feeNote?: string };
 
 export const basicPlan: HostingPlan = {
   name: "Basic Hosting",
@@ -26,6 +27,8 @@ export const fullPlan: HostingPlan = {
   unit: "of booking revenue",
   fit: "For owners who want their home fully managed, hands-off.",
   featured: true,
+  fee: "$500 one-time setup",
+  feeNote: "One flat setup fee, whether your home is already listed or starting from scratch. Professional photography is not included and is paid by the owner separately.",
   features: [
     "Everything in Basic Hosting",
     "Listings created and managed on Airbnb and Vrbo",

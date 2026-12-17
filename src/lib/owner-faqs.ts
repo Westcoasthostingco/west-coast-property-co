@@ -19,7 +19,7 @@ export const ownerFaqs: Faq[] = [
   },
   {
     question: "How much does it cost?",
-    answer: `Short-term hosting is ${basicPlan.price} of booking revenue for ${basicPlan.name} or ${fullPlan.price} for ${fullPlan.name}, and mid-term management starts at ${pricingTeaser.midTermFrom} of monthly rent. ${billing[1]} For either short-term plan there is a one-time ${alreadyListed.fee} onboarding fee if your home is already listed, or setup from ${fromScratch.fee} if we build your listing from scratch.`,
+    answer: `Short-term hosting is ${basicPlan.price} of booking revenue for ${basicPlan.name} or ${fullPlan.price} for ${fullPlan.name}, and mid-term management starts at ${pricingTeaser.midTermFrom} of monthly rent. ${billing[1]} ${basicPlan.name} has a one-time ${alreadyListed.fee} onboarding fee if your home is already listed, or setup from ${fromScratch.fee} if we build your listing from scratch. ${fullPlan.name} has a flat ${fullPlan.fee}.`,
   },
   {
     question: "Can I still use my home?",

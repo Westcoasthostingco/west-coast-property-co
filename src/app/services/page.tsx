@@ -32,6 +32,7 @@ export default function Services() {
                   <p className={`caps text-xs ${p.featured ? "text-wave" : "text-deep"}`}>{p.name}</p>
                   <p className={`display mt-2 text-6xl ${p.featured ? "" : "text-charcoal"}`}>{p.price}</p>
                   <p className={`mt-1 ${p.featured ? "text-white/85" : "text-muted"}`}>{p.unit}</p>
+                  {p.fee && <p className="caps-tight mt-3 text-[0.65rem]">+ {p.fee}</p>}
                   <p className={`display mt-4 text-xl leading-snug ${p.featured ? "" : "text-deep"}`}>{p.fit}</p>
                 </div>
                 <div className="flex flex-1 flex-col px-7 py-8 sm:px-9">
@@ -39,12 +40,13 @@ export default function Services() {
                     {p.features.map((f) => <li key={f} className="flex gap-3"><span aria-hidden className="mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full bg-wave" />{f}</li>)}
                   </ul>
                   {p.ownerKeeps && <p className="mt-6 border-t border-line pt-4 text-sm leading-snug text-muted">{p.ownerKeeps}</p>}
+                  {p.feeNote && <p className="mt-6 border-t border-line pt-4 text-sm leading-snug text-muted">{p.feeNote}</p>}
                 </div>
               </article>
             ))}
           </div>
           <div className="mt-8 rounded-3xl border border-line bg-white px-7 py-9 shadow-lg shadow-teal/10 sm:px-10">
-            <p className="caps-tight text-[0.65rem] text-deep">Pick your starting point · either plan</p>
+            <p className="caps-tight text-[0.65rem] text-deep">Basic Hosting · pick your starting point</p>
             <div className="mt-4 grid gap-6 md:grid-cols-2">
               {startOptions.map((o) => (
                 <div key={o.label} className="rounded-2xl border border-line bg-mist p-6">
