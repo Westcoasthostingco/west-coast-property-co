@@ -4,7 +4,7 @@ import SectionHeading from "@/components/SectionHeading";
 import { billing, cohostPlan, goodToKnow, midTermPlan } from "@/lib/pricing";
 
 const description =
-  "Full-service short-term rental co-hosting at 20% of booking revenue and mid-term rental management starting at 10% of monthly rent, from West Coast Hosting Co in Gig Harbor, Washington.";
+  "Full-service short-term rental co-hosting starting at 15% of booking revenue and mid-term rental management starting at 10% of monthly rent, from West Coast Hosting Co in Gig Harbor, Washington.";
 export const metadata: Metadata = {
   title: "Services & Pricing",
   description,
@@ -29,7 +29,7 @@ export default function Services() {
             <div className="grid gap-8 bg-deep px-7 py-9 text-white md:grid-cols-[1fr_1.2fr] md:items-center sm:px-10">
               <div>
                 <p className="caps text-xs text-wave">{cohostPlan.name}</p>
-                <p className="display mt-2 text-6xl">{cohostPlan.price}</p>
+                <p className="display mt-2 text-6xl"><span className="ui mr-2 align-middle text-xs uppercase tracking-wider text-white/80">starting at</span>{cohostPlan.price}</p>
                 <p className="mt-1 text-white/85">{cohostPlan.unit}</p>
               </div>
               <p className="display text-2xl leading-snug">{cohostPlan.fit}</p>

@@ -4,7 +4,7 @@
 export type StartOption = { label: string; fee: string; feeUnit: string; fit: string; includes: string[]; note?: string; from?: boolean };
 export const cohostPlan = {
   name: "Full-Service Co-Hosting",
-  price: "20%",
+  price: "15%", // shown as "starting at"
   unit: "of booking revenue",
   fit: "Full management for your home, whether it's already listed or starting from scratch.",
   features: [
