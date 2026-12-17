@@ -17,7 +17,7 @@ export const ownerFaqs: Faq[] = [
   },
   {
     question: "How much does it cost?",
-    answer: `${pricingTeaser.cohostFrom} of booking revenue. ${billing[1]} There is a one-time ${alreadyListed.fee} onboarding fee if your home is already listed, or setup from ${fromScratch.fee} if we build your listing from scratch.`,
+    answer: `Short-term co-hosting starts at ${pricingTeaser.cohostFrom} of booking revenue, and mid-term management at ${pricingTeaser.midTermFrom} of monthly rent. ${billing[1]} There is a one-time ${alreadyListed.fee} onboarding fee if your home is already listed, or setup from ${fromScratch.fee} if we build your listing from scratch.`,
   },
   {
     question: "Can I still use my home?",
