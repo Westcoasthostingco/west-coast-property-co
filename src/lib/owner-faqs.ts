@@ -20,6 +20,10 @@ export const ownerFaqs: Faq[] = [
     answer: `${pricingTeaser.cohostFrom} of booking revenue. ${billing[1]} There is a one-time ${alreadyListed.fee} onboarding fee if your home is already listed, or setup from ${fromScratch.fee} if we build your listing from scratch.`,
   },
   {
+    question: "Can I still use my home?",
+    answer: "Yes. Tell us the dates you'd like and we'll block them off on the calendar. While guests are staying, the home is reserved for them, unless you have a separate unit on the property, such as a guest cottage or apartment, that isn't part of the rental.",
+  },
+  {
     question: "Who pays for cleaning, repairs, and supplies?",
     answer: goodToKnow[1],
   },
