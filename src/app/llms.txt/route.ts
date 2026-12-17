@@ -24,7 +24,7 @@ export async function GET() {
 
 > ${SITE_NAME} is a short-term and mid-term rental management and co-hosting company in ${CONTACT.locality}, Washington, run by ${FOUNDERS.join(" and ")}. It manages homes for owners across the South Sound, from Hood Canal to Mount Rainier, including The Grand View in Gig Harbor, Rocky Bay Cabin on Rocky Bay, The Leonora by the Sea on Hood Canal, and The Bedrock in Randle. ${TAGLINE}.
 
-For owners, the site explains the services and pricing (full-service short-term co-hosting starting at 15% of booking revenue, mid-term management starting at 10% of monthly rent) and how to get in touch. For guests, it shows photos, details, and local context for each home and links to where it is booked: the home's own website where it has one, Airbnb, or Vrbo. The website itself does not take bookings or payments.
+For owners, the site explains the services and pricing (short-term hosting at 15% of booking revenue for Basic Hosting or 20% for Full Management, and mid-term management starting at 10% of monthly rent) and how to get in touch. For guests, it shows photos, details, and local context for each home and links to where it is booked: the home's own website where it has one, Airbnb, or Vrbo. The website itself does not take bookings or payments.
 
 ## Key pages
 

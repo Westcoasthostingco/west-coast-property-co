@@ -1,56 +1,73 @@
 // Services and pricing for homeowners, from the West Coast Hosting Co pricing sheet.
 // The home page teaser reads its "from" numbers from here, so edit prices in one place.
-// One management plan; how the home starts only changes the one-time fee.
+// Two short-term plans; how the home starts only changes the one-time fee, the same for either plan.
 export type StartOption = { label: string; fee: string; feeUnit: string; fit: string; includes: string[]; note?: string; from?: boolean };
-export const cohostPlan = {
-  name: "Full-Service Co-Hosting",
-  price: "15%", // shown as "starting at"
+export type HostingPlan = { name: string; price: string; unit: string; fit: string; features: string[]; ownerKeeps?: string; featured?: boolean };
+
+export const basicPlan: HostingPlan = {
+  name: "Basic Hosting",
+  price: "15%",
   unit: "of booking revenue",
-  fit: "Full management for your home, whether it's already listed or starting from scratch.",
+  fit: "For owners who manage their own listing and pricing, and want help with guests and turnovers.",
   features: [
-    "Listings managed on Airbnb and Vrbo, plus private bookings",
+    "Guest messaging through the Airbnb and Vrbo apps, from first inquiry through checkout",
     "Booking requests and guest screening",
-    "Guest messaging from first inquiry through checkout",
     "Check-in and check-out instructions sent to every guest",
-    "Guest reviews and responses",
     "Cleaning and turnover scheduling",
-    "Maintenance coordination and vendor scheduling",
     "Prompt notice to the owner when something at the home needs attention",
-    "Dynamic pricing",
+  ],
+  ownerKeeps: "You keep your listing, pricing, calendar, guest reviews, supplies, repairs, and property visits.",
+};
+
+export const fullPlan: HostingPlan = {
+  name: "Full Management",
+  price: "20%",
+  unit: "of booking revenue",
+  fit: "For owners who want their home fully managed, hands-off.",
+  featured: true,
+  features: [
+    "Everything in Basic Hosting",
+    "Listings created and managed on Airbnb and Vrbo, plus private bookings",
+    "Dynamic pricing and calendar management",
+    "Guest reviews and responses",
+    "Maintenance coordination, from finding the problem to confirming it's fixed",
     "Quarterly in-person property check",
   ],
-  starts: [
-    {
-      label: "Already listed",
-      fee: "$250",
-      feeUnit: "one-time onboarding",
-      fit: "Already on Airbnb or Vrbo? We step in as your co-host and take it from here.",
-      includes: [
-        "In-person walkthrough of your home",
-        "Co-host access set up on your existing listing",
-        "Review of your listing, rates, and welcome guide for your home",
-        "Saved guest message templates",
-        "Smart lock set up, including co-host access",
-      ],
-    },
-    {
-      label: "Starting from scratch",
-      fee: "$750",
-      from: true,
-      feeUnit: "one-time setup",
-      fit: "Not listed yet? We build your listing from the ground up, then manage it for you.",
-      includes: [
-        "In-person walkthrough of your home",
-        "Your Airbnb and Vrbo listings created for you",
-        "Title, description, amenities, house rules, and rates set up",
-        "Saved guest message templates",
-        "Create a welcome guide for your home",
-        "Smart lock set up, including co-host access",
-      ],
-      note: "Professional photography is not included and is paid by the owner separately.",
-    },
-  ] as StartOption[],
 };
+
+export const shortTermPlans = [basicPlan, fullPlan];
+
+export const startOptions: StartOption[] = [
+  {
+    label: "Already listed",
+    fee: "$250",
+    feeUnit: "one-time onboarding",
+    fit: "Already on Airbnb or Vrbo? We step in as your co-host and take it from here.",
+    includes: [
+      "In-person walkthrough of your home",
+      "Co-host access set up on your existing listing",
+      "Review of your listing, rates, and welcome guide for your home",
+      "Saved guest message templates",
+      "Smart lock set up, including co-host access",
+    ],
+  },
+  {
+    label: "Starting from scratch",
+    fee: "$750",
+    from: true,
+    feeUnit: "one-time setup",
+    fit: "Not listed yet? We build your listing from the ground up, ready for its first guests.",
+    includes: [
+      "In-person walkthrough of your home",
+      "Your Airbnb and Vrbo listings created for you",
+      "Title, description, amenities, house rules, and rates set up",
+      "Saved guest message templates",
+      "Create a welcome guide for your home",
+      "Smart lock set up, including co-host access",
+    ],
+    note: "Professional photography is not included and is paid by the owner separately.",
+  },
+];
 
 // Furnished stays of 30 days or more. The features list is a draft to confirm with the owners.
 export const midTermPlan = {
@@ -83,7 +100,7 @@ export const goodToKnow = [
 
 /** "from" numbers for the home page teaser. */
 export const pricingTeaser = {
-  cohostFrom: cohostPlan.price,
+  cohostFrom: basicPlan.price,
   midTermFrom: midTermPlan.price,
-  setupFrom: cohostPlan.starts.map((o) => o.fee).sort((a, b) => parseFloat(a.replace(/\D/g, "")) - parseFloat(b.replace(/\D/g, "")))[0],
+  setupFrom: startOptions.map((o) => o.fee).sort((a, b) => parseFloat(a.replace(/\D/g, "")) - parseFloat(b.replace(/\D/g, "")))[0],
 };
