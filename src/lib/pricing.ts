@@ -60,7 +60,7 @@ export const midTermPlan = {
   fee: "No setup fee",
   fit: "For furnished stays of 30 days or more, such as traveling nurses, relocations, and families between homes.",
   features: [
-    "Your home listed on Furnished Finder and Zillow",
+    "Your home listed on Furnished Finder and Zillow, plus private bookings",
     "Inquiries and tenant screening",
     "Tenant communication from first inquiry through move-out",
     "Move-in and move-out instructions",
