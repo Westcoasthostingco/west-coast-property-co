@@ -12,6 +12,7 @@ export const basicPlan: HostingPlan = {
   features: [
     "Guest messaging through the Airbnb and Vrbo apps, from first inquiry through checkout",
     "Booking requests and guest screening",
+    "Private bookings, alongside your Airbnb and Vrbo stays",
     "Check-in and check-out instructions sent to every guest",
     "Cleaning and turnover scheduling",
     "Prompt notice to the owner when something at the home needs attention",
@@ -27,7 +28,7 @@ export const fullPlan: HostingPlan = {
   featured: true,
   features: [
     "Everything in Basic Hosting",
-    "Listings created and managed on Airbnb and Vrbo, plus private bookings",
+    "Listings created and managed on Airbnb and Vrbo",
     "Dynamic pricing and calendar management",
     "Guest reviews and responses",
     "Maintenance coordination, from finding the problem to confirming it's fixed",
