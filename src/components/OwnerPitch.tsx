@@ -29,7 +29,7 @@ export default function OwnerPitch() {
         </div>
         <p className="mt-12 max-w-2xl text-lg leading-relaxed text-white/85">We see every home as a partnership. When your rental does well and your guests leave happy, we&apos;ve done our job.</p>
         <div className="ui mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <Link href="/contact" className="rounded-full bg-white px-6 py-3 text-sm font-medium text-deep transition hover:bg-mist">Tell us about your home</Link>
+          <Link href="/contact?topic=check-up" className="rounded-full bg-white px-6 py-3 text-sm font-medium text-deep transition hover:bg-mist">Get a free rental check-up</Link>
           <a href="tel:+12532786818" className="text-sm text-white/85 hover:text-white">or call 253.278.6818</a>
         </div>
       </div>

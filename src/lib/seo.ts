@@ -1,8 +1,9 @@
 // Site-wide SEO constants and schema.org JSON-LD builders.
 // Everything here is derived from Property data or the public facts about the
 // site. Street addresses are not public, so addresses stop at locality.
-// The site is a showcase only: guests book on Airbnb (and Vrbo where listed), so
-// nothing here advertises an on-site reservation, offer, or payment.
+// The business manages short-term and mid-term rentals for owners. Guests book the
+// homes on their own sites, Airbnb or Vrbo, so nothing here advertises an on-site
+// reservation, offer, or payment.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Property } from "./mock";
@@ -13,7 +14,19 @@ export const SITE_URL = "https://www.westcoasthostingco.com";
 export const SITE_NAME = "West Coast Hosting Co";
 export const TAGLINE = "Coast to Cascades";
 export const DEFAULT_DESCRIPTION =
-  "A showcase of vacation homes from Hood Canal to Gig Harbor to Mount Rainier, Washington. Explore each home here, then book on Airbnb or Vrbo.";
+  "Hands-on short-term and mid-term rental management and co-hosting from Gig Harbor locals, for homes across the South Sound, from Hood Canal to Mount Rainier.";
+
+// Towns we take homes in, shown on the service-area page and told to search engines.
+export const SERVICE_AREAS = [
+  "Gig Harbor",
+  "Key Peninsula",
+  "Fox Island",
+  "Port Orchard",
+  "Tacoma",
+  "University Place",
+  "Hood Canal",
+  "Randle and the Mount Rainier area",
+] as const;
 
 export const CONTACT = {
   email: "hello@westcoasthostingco.com",
@@ -114,7 +127,7 @@ export function personJsonLd(name: string): Thing {
 export function organizationJsonLd(): Thing {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "LocalBusiness"],
     "@id": ORG_ID,
     name: SITE_NAME,
     url: SITE_URL,
@@ -125,12 +138,14 @@ export function organizationJsonLd(): Thing {
     telephone: CONTACT.phones[0],
     address: postalAddress(CONTACT.locality, CONTACT.region),
     founder: FOUNDERS.map(personJsonLd),
+    areaServed: SERVICE_AREAS.map((name) => ({ "@type": "Place", name: `${name}, Washington` })),
+    knowsAbout: ["Short-term rental management", "Mid-term rental management", "Airbnb co-hosting", "Vacation rental management"],
     contactPoint: CONTACT.phones.map((telephone) => ({
       "@type": "ContactPoint",
       telephone,
       email: CONTACT.email,
       contactType: "customer service",
-      areaServed: "US",
+      areaServed: "US-WA",
       availableLanguage: "English",
     })),
   };
@@ -174,7 +189,7 @@ export function itemListJsonLd(properties: Property[]): Thing {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: `${SITE_NAME} vacation homes`,
-    description: "Vacation homes showcased by West Coast Hosting Co in Gig Harbor, Rocky Bay, Hood Canal, and Randle near Mount Rainier, Washington.",
+    description: "Vacation homes managed by West Coast Hosting Co in Gig Harbor, Rocky Bay, Hood Canal, and Randle near Mount Rainier, Washington.",
     url: absUrl("/properties"),
     numberOfItems: properties.length,
     itemListOrder: "https://schema.org/ItemListUnordered",

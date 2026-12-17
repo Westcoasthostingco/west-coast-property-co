@@ -22,17 +22,18 @@ export async function GET() {
 
   const text = `# ${SITE_NAME}
 
-> ${SITE_NAME} publishes a showcase of vacation homes in Washington, from Hood Canal to Gig Harbor to Mount Rainier: The Grand View and Rocky Bay Cabin in Gig Harbor, The Leonora by the Sea on Hood Canal, and The Bedrock in Randle. ${TAGLINE}.
+> ${SITE_NAME} is a short-term and mid-term rental management and co-hosting company in ${CONTACT.locality}, Washington, run by ${FOUNDERS.join(" and ")}. It manages homes for owners across the South Sound, from Hood Canal to Mount Rainier, including The Grand View in Gig Harbor, Rocky Bay Cabin on Rocky Bay, The Leonora by the Sea on Hood Canal, and The Bedrock in Randle. ${TAGLINE}.
 
-This website is a showcase only. It shows photos, details, and local context for each home and links to the home's listing. It does not take bookings or payments, and ${SITE_NAME} is not a party to reservations. Guests book each home with the host on Airbnb, or on Vrbo where it is listed, using the links on each home's page. The site is run by ${FOUNDERS.join(" and ")} in ${CONTACT.locality}, Washington.
+For owners, the site explains the services and pricing (full-service co-hosting at 20% of booking revenue) and how to get in touch. For guests, it shows photos, details, and local context for each home and links to where it is booked: the home's own website where it has one, Airbnb, or Vrbo. The website itself does not take bookings or payments.
 
 ## Key pages
 
-- [Home](${absUrl("/")}): Overview of the four homes, how booking works, a search by area and guest count, and answers to common questions.
+- [Home](${absUrl("/")}): Who we are for owners, the homes we manage, how booking works, a search by area and guest count, and answers to common questions.
 - [The homes](${absUrl("/properties")}): Every home on the site, filterable by area (Gig Harbor, Hood Canal, Randle) and guest count.
+- [South Sound service area](${absUrl("/service-area")}): The towns we take homes in and what we do for owners.
 - [Services & pricing](${absUrl("/services")}): Full-service co-hosting for short-term and mid-term rental owners, with prices.
-- [About](${absUrl("/about")}): Who Christi and Melissa are and why they built the site.
-- [Contact](${absUrl("/contact")}): Email and phone for questions about the homes or the site. Reservation questions go to the host on Airbnb or Vrbo.
+- [About](${absUrl("/about")}): Who Christi and Melissa are and how they work with owners.
+- [Contact](${absUrl("/contact")}): For owners who want to list a home or hire a co-host, including a free rental check-up. Reservation questions go to the host on Airbnb or Vrbo.
 - [Privacy notice](${absUrl("/legal/privacy")}): How visitor information is handled.
 - [Terms of use](${absUrl("/legal/terms")}): Terms for using the website. Reservations are governed by the Airbnb or Vrbo terms and the listing.
 - [Booking information](${absUrl("/legal/policies")}): How booking, cancellations, damage, and late arrivals work through the platforms.
@@ -51,7 +52,7 @@ ${detail.join("\n\n")}
 - Booking: every home is booked on Airbnb, and some also on Vrbo; each home's page links to its listings. The website does not take reservations or payments. Cancellations, changes, refunds, and damage claims go through the platform and the listing's host.
 - Pricing: rates, fees, and Washington lodging taxes are shown and charged by Airbnb or Vrbo at booking.
 - Who hosts a stay: the host named on the Airbnb or Vrbo listing.
-- Contact for questions about the site: ${CONTACT.email}, ${CONTACT.phonesDisplay.join(" or ")}. Based in ${CONTACT.locality}, Washington.
+- Contact: ${CONTACT.email}, ${CONTACT.phonesDisplay.join(" or ")}. Based in ${CONTACT.locality}, Washington.
 - Website: ${SITE_URL}
 - Sitemap: ${SITE_URL}/sitemap.xml
 `;

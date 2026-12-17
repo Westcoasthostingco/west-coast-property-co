@@ -8,6 +8,7 @@ import CoastToCascades from "@/components/art/CoastToCascades";
 import Testimonials from "@/components/Testimonials";
 import GuestReviews from "@/components/GuestReviews";
 import OwnerPitch from "@/components/OwnerPitch";
+import { ownerFaqs } from "@/lib/owner-faqs";
 import { getListingContent } from "@/lib/listing-content";
 import JsonLd from "@/components/seo/JsonLd";
 import { getProperties, type Property } from "@/lib/data";
@@ -56,7 +57,7 @@ function faqs(properties: Property[]): Faq[] {
     },
     {
       question: "Who runs this website?",
-      answer: "West Coast Hosting Co, Christi Young and Melissa Heckman of Gig Harbor. Questions about the site or a home's details: hello@westcoasthostingco.com or 253.278.6818. For anything about a reservation, message your host on Airbnb or Vrbo.",
+      answer: "West Coast Hosting Co, Christi Young and Melissa Heckman of Gig Harbor, who manage these homes for their owners. Questions about a home, or about renting your own: hello@westcoasthostingco.com or 253.278.6818. For anything about a reservation, message your host on Airbnb or Vrbo.",
     },
   ];
 }
@@ -83,7 +84,7 @@ export default async function Home() {
     : undefined;
   return (
     <main>
-      <JsonLd data={[webSiteJsonLd(), faqJsonLd(questions)]} />
+      <JsonLd data={[webSiteJsonLd(), faqJsonLd([...ownerFaqs, ...questions])]} />
       {/* Hero: full-bleed photo, owner-first headline, a quieter link for guests */}
       <section className="relative isolate">
         <PropertyImage slug="hero" name="Beach chairs at sunset on Hood Canal at The Leonora by the Sea" priority sizes="100vw" className="absolute inset-0 -z-10" />
@@ -98,7 +99,7 @@ export default async function Home() {
             From listing to checkout, we handle the details so you don&apos;t have to.
           </p>
           <div className="ui mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Link href="/contact" className="rounded-full bg-white px-7 py-3.5 text-sm font-medium text-deep shadow-lg shadow-ink/20 transition hover:bg-mist">Tell us about your home</Link>
+            <Link href="/contact?topic=check-up" className="rounded-full bg-white px-7 py-3.5 text-sm font-medium text-deep shadow-lg shadow-ink/20 transition hover:bg-mist">Get a free rental check-up</Link>
             <Link href="/properties" className="text-sm text-white/90 hover:text-white">Planning a stay? Browse our homes →</Link>
           </div>
         </div>
@@ -160,11 +161,20 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* FAQ: what visitors ask before booking */}
+      {/* FAQ: what owners ask, then what guests ask before booking */}
       <section className="bg-mist">
         <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
-          <SectionHeading eyebrow="Good to know" title="Questions before you book" intro="Short answers to the questions we hear most." />
+          <SectionHeading eyebrow="Good to know" title="Questions owners ask" intro="Short answers for homeowners thinking about renting their home." />
           <dl className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
+            {ownerFaqs.map((f) => (
+              <div key={f.question}>
+                <dt className="display text-2xl text-deep">{f.question}</dt>
+                <dd className="mt-2 leading-relaxed text-muted">{f.answer}</dd>
+              </div>
+            ))}
+          </dl>
+          <h2 className="display mt-20 text-3xl text-charcoal sm:text-4xl">Questions before you book a stay</h2>
+          <dl className="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-2">
             {questions.map((f) => (
               <div key={f.question}>
                 <dt className="display text-2xl text-deep">{f.question}</dt>
