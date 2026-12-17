@@ -1,10 +1,12 @@
 // Questions homeowners ask before hiring a co-host. Answers come from the Services
 // page data, so prices and terms stay in one place.
-import { billing, cohostPlan, goodToKnow, pricingTeaser } from "./pricing";
+import { basicPlan, billing, fullPlan, goodToKnow, pricingTeaser, startOptions } from "./pricing";
 import type { Faq } from "./seo";
 
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
-const [alreadyListed, fromScratch] = cohostPlan.starts;
+// "a; b; and c" for the plan lists.
+const listOf = (xs: string[]) => { const l = xs.map(lower); return l.length > 1 ? `${l.slice(0, -1).join("; ")}; and ${l.at(-1)}` : l.join(""); };
+const [alreadyListed, fromScratch] = startOptions;
 
 export const ownerFaqs: Faq[] = [
   {
@@ -13,11 +15,11 @@ export const ownerFaqs: Faq[] = [
   },
   {
     question: "What does co-hosting include?",
-    answer: `Everything from listing to checkout: ${cohostPlan.features.map(lower).join("; ")}.`,
+    answer: `It depends on the plan. ${basicPlan.name} covers ${listOf(basicPlan.features)}. ${fullPlan.name} adds ${listOf(fullPlan.features.slice(1))}.`,
   },
   {
     question: "How much does it cost?",
-    answer: `Short-term co-hosting starts at ${pricingTeaser.cohostFrom} of booking revenue, and mid-term management at ${pricingTeaser.midTermFrom} of monthly rent. ${billing[1]} There is a one-time ${alreadyListed.fee} onboarding fee if your home is already listed, or setup from ${fromScratch.fee} if we build your listing from scratch.`,
+    answer: `Short-term hosting is ${basicPlan.price} of booking revenue for ${basicPlan.name} or ${fullPlan.price} for ${fullPlan.name}, and mid-term management starts at ${pricingTeaser.midTermFrom} of monthly rent. ${billing[1]} For either short-term plan there is a one-time ${alreadyListed.fee} onboarding fee if your home is already listed, or setup from ${fromScratch.fee} if we build your listing from scratch.`,
   },
   {
     question: "Can I still use my home?",
