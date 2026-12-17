@@ -65,7 +65,6 @@ export const midTermPlan = {
     "Tenant communication from first inquiry through move-out",
     "Move-in and move-out instructions",
     "Cleaning between stays",
-    "Maintenance coordination and vendor scheduling",
     "Prompt notice to the owner when something at the home needs attention",
   ],
 };
