@@ -16,6 +16,7 @@ export default function SiteFooter() {
           <p className="text-white/60">Explore</p>
           <Link href="/properties" className="block hover:text-white">The homes</Link>
           <Link href="/services" className="block hover:text-white">Services &amp; pricing</Link>
+          <Link href="/service-area" className="block hover:text-white">Where we work</Link>
           <Link href="/about" className="block hover:text-white">About</Link>
           <Link href="/contact" className="block hover:text-white">Contact</Link>
         </div>
