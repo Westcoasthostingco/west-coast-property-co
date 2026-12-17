@@ -52,6 +52,23 @@ export const cohostPlan = {
   ] as StartOption[],
 };
 
+// Furnished stays of 30 days or more. The features list is a draft to confirm with the owners.
+export const midTermPlan = {
+  name: "Mid-Term Rental Management",
+  price: "10%",
+  unit: "of monthly rent",
+  fit: "For furnished stays of 30 days or more, such as traveling nurses, relocations, and families between homes.",
+  features: [
+    "Your home listed on Furnished Finder and Zillow",
+    "Inquiries and tenant screening",
+    "Tenant communication from first inquiry through move-out",
+    "Move-in and move-out instructions",
+    "Cleaning between stays",
+    "Maintenance coordination and vendor scheduling",
+    "Prompt notice to the owner when something at the home needs attention",
+  ],
+};
+
 export const billing = [
   "Guest payouts go directly from the platform to the owner. We never hold owner funds or security deposits.",
   "Co-hosting fees are billed monthly on completed stays, with no monthly minimums.",
@@ -67,5 +84,6 @@ export const goodToKnow = [
 /** "from" numbers for the home page teaser. */
 export const pricingTeaser = {
   cohostFrom: cohostPlan.price,
+  midTermFrom: midTermPlan.price,
   setupFrom: cohostPlan.starts.map((o) => o.fee).sort((a, b) => parseFloat(a.replace(/\D/g, "")) - parseFloat(b.replace(/\D/g, "")))[0],
 };

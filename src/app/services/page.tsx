@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SectionHeading from "@/components/SectionHeading";
-import { billing, cohostPlan, goodToKnow } from "@/lib/pricing";
+import { billing, cohostPlan, goodToKnow, midTermPlan } from "@/lib/pricing";
 
 const description =
-  "Full-service short-term and mid-term rental co-hosting from 20% of booking revenue, with onboarding from $250, from West Coast Hosting Co in Gig Harbor, Washington.";
+  "Full-service short-term rental co-hosting at 20% of booking revenue and mid-term rental management at 10% of monthly rent, from West Coast Hosting Co in Gig Harbor, Washington.";
 export const metadata: Metadata = {
   title: "Services & Pricing",
   description,
@@ -53,6 +53,22 @@ export default function Services() {
                   </div>
                 ))}
               </div>
+            </div>
+          </article>
+          <article className="mt-8 overflow-hidden rounded-3xl border border-line bg-white shadow-lg shadow-teal/10">
+            <div className="grid gap-8 bg-mist px-7 py-9 md:grid-cols-[1fr_1.2fr] md:items-center sm:px-10">
+              <div>
+                <p className="caps text-xs text-deep">{midTermPlan.name}</p>
+                <p className="display mt-2 text-6xl text-charcoal">{midTermPlan.price}</p>
+                <p className="mt-1 text-muted">{midTermPlan.unit}</p>
+              </div>
+              <p className="display text-2xl leading-snug text-deep">{midTermPlan.fit}</p>
+            </div>
+            <div className="px-7 py-9 sm:px-10">
+              <p className="caps-tight text-[0.65rem] text-deep">Mid-term management includes</p>
+              <ul className="mt-4 gap-x-10 text-[0.95rem] leading-snug text-charcoal md:columns-2 [&>li]:mb-2 [&>li]:break-inside-avoid">
+                {midTermPlan.features.map((f) => <li key={f} className="flex gap-3"><span aria-hidden className="mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full bg-wave" />{f}</li>)}
+              </ul>
             </div>
           </article>
         </div>
